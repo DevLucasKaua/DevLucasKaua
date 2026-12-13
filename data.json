@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-13T19:28:45.377Z",
+  "commits12": 5713,
+  "commitsAll": 5757,
+  "activeDays": 229,
+  "streak": 12,
+  "repos": 327,
+  "privateRepos": 309,
+  "pullRequests": 1422,
+  "peak": {
+    "day": "2026-09-30",
+    "n": 208
+  },
+  "topLangs": [
+    {
+      "name": "TypeScript",
+      "pct": 80.89177000535595
+    },
+    {
+      "name": "CSS",
+      "pct": 11.45595521060018
+    },
+    {
+      "name": "JavaScript",
+      "pct": 5.088001260405805
+    },
+    {
+      "name": "HTML",
+      "pct": 2.1232336956225937
+    },
+    {
+      "name": "Python",
+      "pct": 0.14318840335704722
+    },
+    {
+      "name": "PLpgSQL",
+      "pct": 0.11576277229478836
+    },
+    {
+      "name": "Rust",
+      "pct": 0.07786762579813425
+    }
+  ]
+}
