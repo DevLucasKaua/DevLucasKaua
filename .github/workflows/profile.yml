@@ -1,0 +1,50 @@
+name: Atualiza números do perfil
+
+# Conta os commits reais (públicos + privados) e redesenha os SVGs animados
+# na branch `output`. Precisa do secret PROFILE_TOKEN: um fine-grained token
+# com acesso de leitura a todos os seus repositórios (Contents + Metadata).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-numbers
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+    steps:
+      - name: Sem token, nada a fazer
+        if: env.PROFILE_TOKEN == ''
+        run: echo "::warning::Crie o secret PROFILE_TOKEN para atualizar os números (veja o topo deste arquivo)."
+
+      - uses: actions/checkout@v4
+        if: env.PROFILE_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.PROFILE_TOKEN != ''
+        with:
+          node-version: 22
+
+      - name: Gera SVGs com dados reais
+        if: env.PROFILE_TOKEN != ''
+        run: node scripts/dynamic.mjs
+
+      - name: Publica na branch output
+        if: env.PROFILE_TOKEN != ''
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="360" viewBox="0 0 580 360" fill="none" role="img" aria-labelledby="title">
+<title id="title">Mesa RPG: dado d20 girando e parando no 20, com log da mesa em tempo real</title>
+<style>
+  .sans{font-family:'Inter','Geist','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mono{font-family:'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+  .t{fill:#FAFAFA} .m{fill:#8A8A8A} .s{fill:#BDBDBD} .a{fill:#A78BFA}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .fade{animation:fade .8s ease-out backwards}
+  .draw{animation:draw 1.4s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes draw{from{stroke-dashoffset:var(--len,1200)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%{r:3.5;opacity:.9}70%{r:13;opacity:0}100%{r:13;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes rise{from{transform:translateY(var(--dy,40px))}}
+    .o{transform-box:fill-box;transform-origin:center}.die{animation:die 5s cubic-bezier(.16,1,.3,1) infinite}@keyframes die{0%{transform:rotate(0)}40%,100%{transform:rotate(720deg)}}
+      .roll{animation:roll 5s cubic-bezier(.16,1,.3,1) infinite}@keyframes roll{0%{transform:translateY(0)}40%,100%{transform:translateY(-210px)}}
+      .nat{animation:nat 5s ease-out infinite}@keyframes nat{0%,38%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
+      .log{animation:log 5s ease-out infinite backwards}@keyframes log{0%{opacity:0;transform:translateX(-8px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}</style>
+
+  <rect x=".5" y=".5" width="579" height="359" rx="16" fill="#0A0A0A" stroke="#262626"/>
+  <rect x="20" y="20" width="540" height="200" rx="10" fill="#111111" stroke="#262626"/>
+  <defs><clipPath id="art"><rect x="20" y="20" width="540" height="200" rx="10"/></clipPath><clipPath id="tt"><rect x="0" y="232" width="580" height="40"/></clipPath></defs>
+  <g clip-path="url(#art)" class="fade" style="animation-delay:0.100s"><g transform="translate(20 20)"><g class="o die"><polygon points="327.2,133.0 270.0,166.0 212.8,133.0 212.8,67.0 270.0,34.0 327.2,67.0" stroke="#FAFAFA" stroke-width="1.6" fill="#0A0A0A"/><polygon points="270.0,59.1 307.0,122.4 233.0,122.4" stroke="#8A8A8A" stroke-width="1.2"/><line x1="270.0" y1="59.1" x2="270.0" y2="34.0" stroke="#262626"/><line x1="270.0" y1="59.1" x2="327.2" y2="67.0" stroke="#262626"/><line x1="307.0" y1="122.4" x2="327.2" y2="133.0" stroke="#262626"/><line x1="307.0" y1="122.4" x2="270.0" y2="166.0" stroke="#262626"/><line x1="233.0" y1="122.4" x2="212.8" y2="133.0" stroke="#262626"/><line x1="233.0" y1="122.4" x2="212.8" y2="67.0" stroke="#262626"/></g><clipPath id="num"><rect x="240" y="96" width="60" height="30"/></clipPath><g clip-path="url(#num)"><text class="roll sans t" font-size="22" font-weight="800" text-anchor="middle"><tspan x="270" y="118">20</tspan><tspan x="270" y="148">7</tspan><tspan x="270" y="178">13</tspan><tspan x="270" y="208">2</tspan><tspan x="270" y="238">18</tspan><tspan x="270" y="268">9</tspan><tspan x="270" y="298">11</tspan><tspan x="270" y="328">20</tspan></text></g><text x="270" y="190" class="mono t nat" font-size="11" letter-spacing=".2em" text-anchor="middle">NAT 20</text><text x="24" y="44" class="mono m log" font-size="10.5" style="animation-delay:0.0s">iniciativa  +3</text><text x="24" y="66" class="mono m log" font-size="10.5" style="animation-delay:0.5s">mestre narrando…</text><text x="24" y="88" class="mono m log" font-size="10.5" style="animation-delay:1.0s">● 4 jogadores online</text><text x="518" y="30" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="end">HP 38 / 44</text><rect x="398" y="40" width="120" height="6" rx="3" fill="#1C1C1C"/><rect x="398" y="40" width="104" height="6" rx="3" fill="#FAFAFA"/></g></g>
+  <g clip-path="url(#tt)"><text x="28" y="264" class="sans t rise" font-size="24" font-weight="700" letter-spacing="-.02em" style="--dy:34px;animation-delay:.15s">Mesa RPG</text></g>
+  <text x="552" y="262" class="mono m fade" font-size="11" letter-spacing=".1em" text-anchor="end" style="animation-delay:0.300s">DEMO ↗</text>
+  <text x="28" y="294" class="sans m fade" font-size="14.5" style="animation-delay:0.250s">Mesa de D&amp;D 5e online e cinematográfica, em tempo real com os amigos.</text>
+  <line x1="28" y1="312" x2="552" y2="312" stroke="#262626" class="draw" style="--len:524;stroke-dasharray:524;animation-delay:.3s"/>
+  <text x="28" y="337" class="mono s fade" font-size="12" style="animation-delay:0.400s">Next.js 16 · Motion · Supabase realtime · RLS + pgTAP</text>
+  
+</svg>

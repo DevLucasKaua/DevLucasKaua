@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="92" viewBox="0 0 1200 92" fill="none" role="img" aria-labelledby="title">
+<title id="title">Projetos</title>
+<style>
+  .sans{font-family:'Inter','Geist','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mono{font-family:'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+  .t{fill:#FAFAFA} .m{fill:#8A8A8A} .s{fill:#BDBDBD} .a{fill:#A78BFA}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .fade{animation:fade .8s ease-out backwards}
+  .draw{animation:draw 1.4s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes draw{from{stroke-dashoffset:var(--len,1200)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%{r:3.5;opacity:.9}70%{r:13;opacity:0}100%{r:13;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes rise{from{transform:translateY(var(--dy,40px))}}</style>
+
+  <defs><clipPath id="c"><rect x="0" y="18" width="1000" height="56"/></clipPath></defs>
+  <text x="2" y="56" class="mono m fade" font-size="14" letter-spacing=".1em">03</text>
+  <g clip-path="url(#c)"><text x="46" y="60" class="sans t rise" font-size="34" font-weight="700" letter-spacing="-.03em" style="--dy:48px;animation-delay:.08s">Projetos</text></g>
+  <text x="1198" y="56" class="mono m fade" font-size="13" text-anchor="end" style="animation-delay:0.300s">/ selected work</text>
+  <line class="draw" x1="0" y1="84" x2="1200" y2="84" stroke="#262626" style="--len:1200;stroke-dasharray:1200;animation-delay:.15s"/>
+  
+</svg>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="360" viewBox="0 0 580 360" fill="none" role="img" aria-labelledby="title">
+<title id="title">Mittos: pipeline de agentes briefing, estratégia, copy, arte e QA acendendo em sequência</title>
+<style>
+  .sans{font-family:'Inter','Geist','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mono{font-family:'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+  .t{fill:#0A0A0A} .m{fill:#737373} .s{fill:#404040} .a{fill:#7C3AED}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .fade{animation:fade .8s ease-out backwards}
+  .draw{animation:draw 1.4s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes draw{from{stroke-dashoffset:var(--len,1200)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%{r:3.5;opacity:.9}70%{r:13;opacity:0}100%{r:13;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes rise{from{transform:translateY(var(--dy,40px))}}
+    .o{transform-box:fill-box;transform-origin:center}.lit,.lab{animation:lit 5.5s cubic-bezier(.16,1,.3,1) infinite backwards}
+      @keyframes lit{0%{opacity:0;transform:scale(.4)}6%{opacity:1;transform:scale(1)}58%{opacity:1;transform:scale(1)}66%,100%{opacity:0;transform:scale(1)}}
+      .flow{animation:flow 5.5s cubic-bezier(.16,1,.3,1) infinite}
+      @keyframes flow{0%{stroke-dashoffset:1}45%,58%{stroke-dashoffset:0}66%,100%{stroke-dashoffset:0;opacity:0}}
+      .ok{animation:ok 5.5s cubic-bezier(.16,1,.3,1) infinite}
+      @keyframes ok{0%,40%{opacity:0;transform:translate(410px,174px)}48%,58%{opacity:1;transform:translate(410px,166px)}66%,100%{opacity:0;transform:translate(410px,166px)}}</style>
+
+  <rect x=".5" y=".5" width="579" height="359" rx="16" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="20" y="20" width="540" height="200" rx="10" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <defs><clipPath id="art"><rect x="20" y="20" width="540" height="200" rx="10"/></clipPath><clipPath id="tt"><rect x="0" y="232" width="580" height="40"/></clipPath></defs>
+  <g clip-path="url(#art)" class="fade" style="animation-delay:0.100s"><g transform="translate(20 20)"><text x="22" y="30" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="start">PIPELINE DE AGENTES</text><text x="518" y="30" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="end">LCP ≤ 1,5s · AA · anti-genérico</text><line x1="70" y1="104" x2="470" y2="104" stroke="#E5E5E5" stroke-width="2"/><line class="flow" x1="70" y1="104" x2="470" y2="104" stroke="#0A0A0A" stroke-width="2" pathLength="1" stroke-dasharray="1"/><circle cx="70" cy="104" r="17" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1.5"/><circle class="o lit" cx="70" cy="104" r="17" fill="#0A0A0A" style="animation-delay:0.00s"/><text x="70" y="108.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#737373">01</text><text class="lab" x="70" y="108.5" text-anchor="middle" font-family="'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="700" fill="#FAFAFA" style="animation-delay:0.00s">01</text><text x="70" y="146" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="middle">briefing</text><circle cx="170" cy="104" r="17" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1.5"/><circle class="o lit" cx="170" cy="104" r="17" fill="#0A0A0A" style="animation-delay:0.55s"/><text x="170" y="108.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#737373">02</text><text class="lab" x="170" y="108.5" text-anchor="middle" font-family="'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="700" fill="#FAFAFA" style="animation-delay:0.55s">02</text><text x="170" y="146" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="middle">estratégia</text><circle cx="270" cy="104" r="17" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1.5"/><circle class="o lit" cx="270" cy="104" r="17" fill="#0A0A0A" style="animation-delay:1.10s"/><text x="270" y="108.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#737373">03</text><text class="lab" x="270" y="108.5" text-anchor="middle" font-family="'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="700" fill="#FAFAFA" style="animation-delay:1.10s">03</text><text x="270" y="146" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="middle">copy</text><circle cx="370" cy="104" r="17" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1.5"/><circle class="o lit" cx="370" cy="104" r="17" fill="#0A0A0A" style="animation-delay:1.65s"/><text x="370" y="108.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#737373">04</text><text class="lab" x="370" y="108.5" text-anchor="middle" font-family="'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="700" fill="#FAFAFA" style="animation-delay:1.65s">04</text><text x="370" y="146" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="middle">arte</text><circle cx="470" cy="104" r="17" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1.5"/><circle class="o lit" cx="470" cy="104" r="17" fill="#0A0A0A" style="animation-delay:2.20s"/><text x="470" y="108.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#737373">05</text><text class="lab" x="470" y="108.5" text-anchor="middle" font-family="'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="700" fill="#FAFAFA" style="animation-delay:2.20s">05</text><text x="470" y="146" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="middle">QA</text><g class="ok" transform="translate(410 166)"><rect width="108" height="22" rx="11" fill="none" stroke="#0A0A0A"/><text x="54" y="15" text-anchor="middle" class="mono t" font-size="10.5">publicado ✓</text></g></g></g>
+  <g clip-path="url(#tt)"><text x="28" y="264" class="sans t rise" font-size="24" font-weight="700" letter-spacing="-.02em" style="--dy:34px;animation-delay:.15s">Mittos</text></g>
+  <text x="552" y="262" class="mono m fade" font-size="11" letter-spacing=".1em" text-anchor="end" style="animation-delay:0.300s">PRIVADO · 550+ COMMITS</text>
+  <text x="28" y="294" class="sans m fade" font-size="14.5" style="animation-delay:0.250s">Fábrica de landing pages: agentes de IA escrevem, o código renderiza.</text>
+  <line x1="28" y1="312" x2="552" y2="312" stroke="#E5E5E5" class="draw" style="--len:524;stroke-dasharray:524;animation-delay:.3s"/>
+  <text x="28" y="337" class="mono s fade" font-size="12" style="animation-delay:0.400s">Next.js 16 · Astro · AI SDK · Postgres (Neon) · monorepo</text>
+  
+</svg>

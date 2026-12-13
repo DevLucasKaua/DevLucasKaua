@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" fill="none" role="img" aria-labelledby="title">
+<title id="title">Lucas Kauã — full stack developer, front-end, interfaces e motion</title>
+<style>
+  .sans{font-family:'Inter','Geist','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mono{font-family:'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+  .t{fill:#FAFAFA} .m{fill:#8A8A8A} .s{fill:#BDBDBD} .a{fill:#A78BFA}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .fade{animation:fade .8s ease-out backwards}
+  .draw{animation:draw 1.4s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes draw{from{stroke-dashoffset:var(--len,1200)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%{r:3.5;opacity:.9}70%{r:13;opacity:0}100%{r:13;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+    .name{font-size:132px;font-weight:800;letter-spacing:-.055em}
+    .big{animation:rise 1.1s cubic-bezier(.16,1,.3,1) backwards;--dy:150px}
+    @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+    .type{transform-box:fill-box;transform-origin:left;animation:type 2.2s steps(53) 1s backwards}
+    @keyframes type{from{transform:scaleX(0)}}
+    .cursor{animation:caret 2.2s steps(53) 1s backwards,blink 1s step-end 3.2s infinite}
+    @keyframes caret{from{transform:translateX(-572.4000000000001px)}}
+    .ride{animation:ride 3.2s linear 1.2s infinite}
+    @keyframes ride{0.00%{transform:translate(0.0px,-0.0px)}1.72%{transform:translate(8.3px,-23.0px)}3.44%{transform:translate(16.7px,-43.1px)}5.17%{transform:translate(25.0px,-60.3px)}6.89%{transform:translate(33.3px,-74.6px)}8.61%{transform:translate(41.7px,-86.4px)}10.33%{transform:translate(50.0px,-96.0px)}12.06%{transform:translate(58.3px,-103.9px)}13.78%{transform:translate(66.7px,-110.3px)}15.50%{transform:translate(75.0px,-115.6px)}17.22%{transform:translate(83.3px,-119.9px)}18.94%{transform:translate(91.7px,-123.5px)}20.67%{transform:translate(100.0px,-126.4px)}22.39%{transform:translate(108.3px,-128.8px)}24.11%{transform:translate(116.7px,-130.9px)}25.83%{transform:translate(125.0px,-132.5px)}27.56%{transform:translate(133.3px,-133.9px)}29.28%{transform:translate(141.7px,-135.1px)}31.00%{transform:translate(150.0px,-136.0px)}32.72%{transform:translate(158.3px,-136.8px)}34.44%{transform:translate(166.7px,-137.5px)}36.17%{transform:translate(175.0px,-138.0px)}37.89%{transform:translate(183.3px,-138.5px)}39.61%{transform:translate(191.7px,-138.8px)}41.33%{transform:translate(200.0px,-139.1px)}43.06%{transform:translate(208.3px,-139.4px)}44.78%{transform:translate(216.7px,-139.5px)}46.50%{transform:translate(225.0px,-139.7px)}48.22%{transform:translate(233.3px,-139.8px)}49.94%{transform:translate(241.7px,-139.9px)}51.67%{transform:translate(250.0px,-139.9px)}53.39%{transform:translate(258.3px,-140.0px)}55.11%{transform:translate(266.7px,-140.0px)}56.83%{transform:translate(275.0px,-140.0px)}58.56%{transform:translate(283.3px,-140.0px)}60.28%{transform:translate(291.7px,-140.0px)}62.00%{transform:translate(300.0px,-140.0px)}100%{transform:translate(300px,-140px)}}
+    .head{animation:head 3.2s linear 1.2s infinite}
+    @keyframes head{0%{transform:translateX(0)}62%{transform:translateX(300px)}100%{transform:translateX(300px)}}
+    .prog{animation:prog 3.2s 1.2s infinite}
+    @keyframes prog{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}62%{transform:translateX(272px)}100%{transform:translateX(272px)}}
+    .mq{animation:mq 40s linear infinite}
+    @keyframes mq{to{transform:translateX(-1599px)}}
+    .curve{stroke-dasharray:1;animation:draw 1.6s cubic-bezier(.16,1,.3,1) .5s backwards;--len:1}
+  </style>
+
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#262626"/></pattern>
+    <radialGradient id="vg" cx="30%" cy="40%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="vgm"><rect width="1200" height="480" fill="url(#vg)"/></mask>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="mqm"><rect x="56" y="420" width="1088" height="30" fill="url(#edge)"/></mask>
+    <clipPath id="l1"><rect x="0" y="78" width="760" height="150"/></clipPath>
+    <clipPath id="l2"><rect x="0" y="200" width="760" height="150"/></clipPath>
+    <clipPath id="tp"><rect class="type" x="58" y="370" width="602.4000000000001" height="32"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="1199" height="479" rx="20" fill="#0A0A0A" stroke="#262626"/>
+  <rect width="1200" height="480" fill="url(#dots)" mask="url(#vgm)"/>
+
+  <g class="mono fade" font-size="13" letter-spacing=".14em">
+    <text x="58" y="56" class="m">LUCAS KAUÃ  /  GITHUB</text>
+    <text x="1142" y="56" class="m" text-anchor="end">PERNAMBUCO — BR</text>
+  </g>
+
+  <g class="sans name">
+    <g clip-path="url(#l1)"><text x="50" y="206" class="t big" style="animation-delay:0.100s">Lucas</text></g>
+    <g clip-path="url(#l2)"><text x="50" y="328" class="t big" style="animation-delay:0.220s">Kauã<tspan class="a">.</tspan></text></g>
+  </g>
+
+  <g clip-path="url(#tp)"><text x="58" y="392" class="mono s" font-size="18" textLength="572.4000000000001" lengthAdjust="spacing">full stack developer — front-end, interfaces &amp; motion</text></g>
+  <rect class="cursor" x="634.4000000000001" y="376" width="10" height="20" fill="#FAFAFA"/>
+
+  <!-- easing plot -->
+  <g class="fade" style="animation-delay:0.350s">
+    <rect x="770" y="104" width="360" height="262" rx="12" fill="#0A0A0A" stroke="#262626"/>
+    <text x="790" y="132" class="mono m" font-size="11" letter-spacing=".08em">cubic-bezier(.16, 1, .3, 1)</text>
+    <path d="M800 178H1100M800 248H1100" stroke="#1C1C1C" stroke-dasharray="3 5"/>
+    <path d="M800 170V318H1108" stroke="#262626"/>
+    <text x="1100" y="336" class="mono m" font-size="10" text-anchor="end">tempo</text>
+    <text x="806" y="164" class="mono m" font-size="10">progresso</text>
+  </g>
+  <path class="curve" d="M800 318 C848 178 890 178 1100 178" pathLength="1" stroke="#FAFAFA" stroke-width="2" stroke-linecap="round"/>
+  <line class="head" x1="800" y1="174" x2="800" y2="318" stroke="#8A8A8A" stroke-opacity=".5"/>
+  <g transform="translate(800 318)"><g class="ride"><circle r="9" fill="#FAFAFA" fill-opacity=".12"/><circle r="4.5" fill="#FAFAFA"/></g></g>
+  <rect x="800" y="340" width="300" height="12" rx="6" fill="#1C1C1C"/>
+  <g transform="translate(800 340)"><rect class="prog" width="28" height="12" rx="6" fill="#FAFAFA"/></g>
+
+  <line class="draw" x1="56" y1="414" x2="1144" y2="414" stroke="#262626" style="--len:1088;stroke-dasharray:1088;animation-delay:.6s"/>
+  <g mask="url(#mqm)"><g class="mq"><text x="56" y="440" class="mono m" font-size="13" textLength="1599" lengthAdjust="spacing">Next.js  ·  React  ·  TypeScript  ·  Motion  ·  GSAP  ·  Three.js  ·  Tailwind  ·  Astro  ·  Node  ·  NestJS  ·  Fastify  ·  PostgreSQL  ·  Supabase  ·  Prisma  ·  Redis  ·  Docker  ·  Rust  ·  AI SDK  ·  </text><text x="1655" y="440" class="mono m" font-size="13" textLength="1599" lengthAdjust="spacing">Next.js  ·  React  ·  TypeScript  ·  Motion  ·  GSAP  ·  Three.js  ·  Tailwind  ·  Astro  ·  Node  ·  NestJS  ·  Fastify  ·  PostgreSQL  ·  Supabase  ·  Prisma  ·  Redis  ·  Docker  ·  Rust  ·  AI SDK  ·  </text></g></g>
+  
+</svg>
