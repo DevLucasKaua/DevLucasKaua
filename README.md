@@ -1,5 +1,8 @@
 <div align="center">
-  <img alt="Lucas Kauã: full stack developer, front-end, interfaces e motion, com retrato formado por pontos" src="./assets/hero.svg" width="100%">
+  <a href="https://lucaskaua-retrato.vercel.app">
+    <img alt="Lucas Kauã: full stack developer, front-end, interfaces e motion, com retrato formado por pontos. Abre a versão interativa." src="./assets/hero.svg" width="100%">
+  </a>
+  <sub>clique no retrato para mexer nos pontos com o cursor ↗</sub>
 </div>
 
 <br>
