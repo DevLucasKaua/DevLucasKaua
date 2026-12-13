@@ -30,6 +30,6 @@
   <text x="552" y="262" class="mono m fade" font-size="11" letter-spacing=".1em" text-anchor="end" style="animation-delay:0.300s">PRIVADO · STREAMING</text>
   <text x="28" y="294" class="sans m fade" font-size="14.5" style="animation-delay:0.250s">Streaming pessoal: player HLS próprio, perfis e pipeline de ingestão.</text>
   <line x1="28" y1="312" x2="552" y2="312" stroke="#E5E5E5" class="draw" style="--len:524;stroke-dasharray:524;animation-delay:.3s"/>
-  <text x="28" y="337" class="mono s fade" font-size="12" style="animation-delay:0.400s">Next.js · hls.js · ffmpeg · Redis/BullMQ · Rust · 2FA</text>
+  <text x="28" y="337" class="mono s fade" font-size="12" style="animation-delay:0.400s">Next.js · hls.js · ffmpeg · Redis/BullMQ · Docker · 2FA</text>
   
 </svg>

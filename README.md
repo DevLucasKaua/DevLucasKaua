@@ -50,16 +50,6 @@ Desenvolvo produtos web de ponta a ponta (banco, API, filas, deploy), mas é no 
     <source media="(prefers-color-scheme: dark)" srcset="./assets/p-mittos-dark.svg">
     <img alt="Mittos: fábrica de landing pages em que agentes de IA escrevem e o código renderiza. Next.js 16, Astro, AI SDK e Postgres em monorepo." src="./assets/p-mittos-light.svg" width="49%">
   </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-lpflow-dark.svg">
-    <img alt="LP Flow: gestão de projetos estilo ClickUp com espelho bidirecional e design system próprio." src="./assets/p-lpflow-light.svg" width="49%">
-  </picture>
-</p>
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-aiflix-dark.svg">
-    <img alt="AIFlix: streaming pessoal com player HLS próprio, perfis e pipeline de ingestão com ffmpeg e BullMQ." src="./assets/p-aiflix-light.svg" width="49%">
-  </picture>
   <a href="https://mesa-rpg-pi.vercel.app">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/p-mesa-rpg-dark.svg">
@@ -69,24 +59,32 @@ Desenvolvo produtos web de ponta a ponta (banco, API, filas, deploy), mas é no 
 </p>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-devme-dark.svg">
-    <img alt="dev.me: plataforma gamificada de estudo com trilhas, provas e flashcards com FSRS." src="./assets/p-devme-light.svg" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-glassdeck-dark.svg">
+    <img alt="Glass Deck: painel de atalhos em vidro, em CSS 3D e em Three.js." src="./assets/p-glassdeck-light.svg" width="49%">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-glassdeck-dark.svg">
-    <img alt="Glass Deck: Stream Deck de vidro na web, em CSS 3D e em Three.js." src="./assets/p-glassdeck-light.svg" width="49%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/p-aiflix-dark.svg">
+    <img alt="AIFlix: streaming pessoal com player HLS próprio, perfis e pipeline de ingestão com ffmpeg e BullMQ." src="./assets/p-aiflix-light.svg" width="49%">
   </picture>
+</p>
+<p align="center">
+  <a href="https://github.com/DevLucasKaua/mini-crm">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/p-minicrm-dark.svg">
+      <img alt="Mini-CRM WhatsApp: CRM multiatendimento com NestJS, Prisma, PostgreSQL e React 19. Abre o código." src="./assets/p-minicrm-light.svg" width="49%">
+    </picture>
+  </a>
+  <a href="https://github.com/DevLucasKaua/feed-novidades">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/p-feed-dark.svg">
+      <img alt="Feed de Novidades: API REST com Fastify, Zod, Drizzle e OpenAPI. Abre o código." src="./assets/p-feed-light.svg" width="49%">
+    </picture>
+  </a>
 </p>
 
 A maior parte do que construo é privada: são produtos em andamento e trabalho para clientes. Se quiser ver algum desses projetos por dentro, me chame que eu mostro.
 
-**Código aberto para ler agora:**
-
-| Repositório | O que é | Stack |
-|---|---|---|
-| [mini-crm](https://github.com/DevLucasKaua/mini-crm) | CRM multiatendimento integrado ao WhatsApp, com isolamento por unidade | NestJS · Prisma · PostgreSQL · React 19 · Docker |
-| [feed-novidades](https://github.com/DevLucasKaua/feed-novidades) | API REST de feed (clientes seguem lojas), com OpenAPI e interface de demonstração | Node · TypeScript · PostgreSQL · OpenAPI |
-| [marcha](https://github.com/DevLucasKaua/marcha) | Câmbio manual (stick shift) para trocar de modelo no Claude Code | JavaScript · CSS |
+Os dois últimos são públicos: dá para abrir o código e conferir. Também é público o [marcha](https://github.com/DevLucasKaua/marcha), um câmbio manual (stick shift) para trocar de modelo no Claude Code.
 
 <br>
 

@@ -199,36 +199,35 @@ const PROJECTS = [
       @keyframes ok{0%,40%{opacity:0;transform:translate(410px,174px)}48%,58%{opacity:1;transform:translate(410px,166px)}66%,100%{opacity:0;transform:translate(410px,166px)}}`,
   },
   {
-    file: 'lpflow', title: 'LP Flow', tag: 'PRIVADO · 480+ COMMITS',
-    desc: 'Gestão estilo ClickUp com espelho bidirecional e design system próprio.',
-    tech: 'Next.js · Drizzle · Postgres · Auth.js · webhooks',
-    alt: 'LP Flow: duas colunas de tarefas sincronizando nos dois sentidos',
+    file: 'minicrm', title: 'Mini-CRM WhatsApp', tag: 'CÓDIGO ABERTO ↗',
+    desc: 'CRM multiatendimento: inbox do WhatsApp isolado por unidade.',
+    tech: 'NestJS · Prisma · PostgreSQL · React 19 · Docker',
+    alt: 'Mini-CRM WhatsApp: lista de conversas com mensagens chegando e o bot respondendo',
     art: (t) => {
-      let s = label(t, 22, 30, 'CLICKUP') + label(t, 518, 30, 'LP FLOW', 'end');
-      const rows = [0, 1, 2, 3];
-      rows.forEach((r) => {
-        const y = 48 + r * 36;
-        s += `<rect x="22" y="${y}" width="190" height="26" rx="6" fill="${t.faint}" stroke="${t.line}"/><rect x="34" y="${y + 10}" width="${70 + ((r * 37) % 60)}" height="6" rx="3" fill="${t.line}"/>`;
-        s += `<rect x="328" y="${y}" width="190" height="26" rx="6" fill="${t.faint}" stroke="${t.line}"/><rect x="340" y="${y + 10}" width="${70 + ((r * 37) % 60)}" height="6" rx="3" fill="${t.line}"/>`;
-        const d = (r * 0.9).toFixed(2);
-        s += `<rect class="hl" x="22" y="${y}" width="190" height="26" rx="6" fill="none" stroke="${t.text}" style="animation-delay:${d}s"/>`;
-        s += `<rect class="hl" x="328" y="${y}" width="190" height="26" rx="6" fill="none" stroke="${t.text}" style="animation-delay:${(r * 0.9 + 0.45).toFixed(2)}s"/>`;
+      let s = label(t, 22, 30, 'INBOX · MATRIZ') + label(t, 518, 30, 'BOT ATIVO', 'end');
+      [0, 1, 2, 3].forEach((r) => {
+        const y = 44 + r * 36;
+        s += `<rect x="22" y="${y}" width="170" height="28" rx="6" fill="${r === 0 ? t.faint : 'none'}" stroke="${t.line}"/>`;
+        s += `<circle cx="38" cy="${y + 14}" r="7" fill="${t.line}"/><rect x="52" y="${y + 8}" width="${60 + r * 14}" height="5" rx="2.5" fill="${t.muted}" opacity=".6"/><rect x="52" y="${y + 17}" width="${90 - r * 10}" height="4" rx="2" fill="${t.line}"/>`;
+        if (r < 2) s += `<circle class="o unread" cx="180" cy="${y + 14}" r="4" fill="${t.text}" style="animation-delay:${(r * 0.7).toFixed(1)}s"/>`;
       });
-      s += `<line x1="226" y1="92" x2="314" y2="92" stroke="${t.line}" stroke-dasharray="2 4"/><line x1="226" y1="122" x2="314" y2="122" stroke="${t.line}" stroke-dasharray="2 4"/>`;
-      s += `<g class="go"><circle cx="226" cy="92" r="4" fill="${t.text}"/></g><g class="back"><circle cx="314" cy="122" r="4" fill="${t.text}"/></g>`;
-      s += label(t, 270, 80, '→', 'middle') + label(t, 270, 142, '←', 'middle');
-      s += label(t, 270, 188, 'sincronia nos dois sentidos', 'middle');
+      s += `<line x1="212" y1="40" x2="212" y2="190" stroke="${t.line}"/>`;
+      const msgs = [[0, 232, 150, 'in'], [1, 330, 168, 'out'], [2, 232, 120, 'in']];
+      msgs.forEach(([i, x, w, dir]) => {
+        const y = 48 + i * 40;
+        s += `<g class="msg" style="animation-delay:${(0.3 + i * 0.9).toFixed(1)}s"><rect x="${x}" y="${y}" width="${w}" height="28" rx="12" fill="${dir === 'out' ? t.text : t.faint}" stroke="${dir === 'out' ? t.text : t.line}"/><rect x="${x + 14}" y="${y + 12}" width="${w - 50}" height="4" rx="2" fill="${dir === 'out' ? t.invText : t.muted}" opacity=".7"/></g>`;
+      });
+      s += `<g class="typing"><rect x="232" y="168" width="54" height="22" rx="11" fill="${t.faint}" stroke="${t.line}"/>${[0, 1, 2].map((k) => `<circle class="o dot" cx="${248 + k * 11}" cy="179" r="2.6" fill="${t.muted}" style="animation-delay:${(k * 0.15).toFixed(2)}s"/>`).join('')}</g>`;
       return s;
     },
-    artCss: `.hl{opacity:0;animation:hl 3.6s ease-out infinite}
-      @keyframes hl{0%{opacity:0}8%{opacity:1}30%{opacity:0}100%{opacity:0}}
-      .go{animation:go 1.8s ${EASE} infinite}@keyframes go{from{transform:translateX(0);opacity:1}80%{opacity:1}to{transform:translateX(88px);opacity:0}}
-      .back{animation:back 1.8s ${EASE} .9s infinite}@keyframes back{from{transform:translateX(0);opacity:1}80%{opacity:1}to{transform:translateX(-88px);opacity:0}}`,
+    artCss: `.unread{animation:unread 2.2s ease-in-out infinite}@keyframes unread{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.4}}
+      .msg{animation:msg 5.4s ${EASE} infinite backwards}@keyframes msg{0%{opacity:0;transform:translateY(10px)}8%,88%{opacity:1;transform:none}100%{opacity:0}}
+      .dot{animation:dot 1s ease-in-out infinite}@keyframes dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}`,
   },
   {
     file: 'aiflix', title: 'AIFlix', tag: 'PRIVADO · STREAMING',
     desc: 'Streaming pessoal: player HLS próprio, perfis e pipeline de ingestão.',
-    tech: 'Next.js · hls.js · ffmpeg · Redis/BullMQ · Rust · 2FA',
+    tech: 'Next.js · hls.js · ffmpeg · Redis/BullMQ · Docker · 2FA',
     alt: 'AIFlix: player de vídeo com barra de progresso e escada de qualidades 1080p, 720p e 480p transcodificando',
     art: (t) => {
       let s = `<rect x="22" y="22" width="290" height="156" rx="8" fill="${t.bg}" stroke="${t.line}"/>`;
@@ -280,37 +279,34 @@ const PROJECTS = [
       .log{animation:log 5s ease-out infinite backwards}@keyframes log{0%{opacity:0;transform:translateX(-8px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}`,
   },
   {
-    file: 'devme', title: 'dev.me', tag: 'PRIVADO · EM ANDAMENTO',
-    desc: 'Plataforma gamificada de estudo: trilhas, provas e flashcards (FSRS).',
-    tech: 'React 19 · Vite · Motion · Web Workers · Fastify · Vitest',
-    alt: 'dev.me: árvore de habilidades se conectando enquanto a barra de XP enche',
+    file: 'feed', title: 'Feed de Novidades', tag: 'CÓDIGO ABERTO ↗',
+    desc: 'API REST: clientes seguem lojas e recebem as novidades num feed.',
+    tech: 'Fastify 5 · Zod · Drizzle · PostgreSQL · OpenAPI · Vitest',
+    alt: 'Feed de Novidades: requisição GET ao feed respondendo 200 e cards de novidades entrando em ordem',
     art: (t) => {
-      const N = { a: [70, 96], b: [200, 54], c: [200, 138], d: [330, 34], e: [330, 96], f: [330, 158], g: [460, 96] };
-      const E = [['a', 'b'], ['a', 'c'], ['b', 'd'], ['b', 'e'], ['c', 'f'], ['e', 'g'], ['d', 'g'], ['f', 'g']];
-      let s = '';
-      E.forEach(([p, q], i) => {
-        const [x1, y1] = N[p], [x2, y2] = N[q];
-        s += `<path d="M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" stroke="${t.line}" stroke-width="1.5"/>`;
-        s += `<path class="edge" d="M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" stroke="${t.text}" stroke-width="1.5" pathLength="1" stroke-dasharray="1" style="animation-delay:${(0.2 + Math.floor(i / 2) * 0.45).toFixed(2)}s"/>`;
+      let s = `<rect x="22" y="22" width="240" height="156" rx="8" fill="${t.bg}" stroke="${t.line}"/>`;
+      s += `<text x="38" y="48" class="mono t" font-size="11.5">GET /clientes/1/feed</text>`;
+      s += `<g class="res"><text x="38" y="72" class="mono s" font-size="11">200 OK · application/json</text>`;
+      ['{ "itens": [', '  { "loja": "…", "titulo": "…" },', '  { "loja": "…", "titulo": "…" }', '], "proximo": "cursor" }'].forEach((l, i) => {
+        s += `<text x="38" y="${96 + i * 18}" class="mono m line" font-size="10.5" xml:space="preserve" style="animation-delay:${(0.6 + i * 0.18).toFixed(2)}s">${esc(l)}</text>`;
       });
-      const order = { a: 0, b: 1, c: 1, d: 2, e: 2, f: 2, g: 3 };
-      Object.entries(N).forEach(([k, [x, y]]) => {
-        s += `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" rx="8" fill="${t.surface}" stroke="${t.line}" stroke-width="1.5"/>`;
-        s += `<rect class="o node" x="${x - 13}" y="${y - 13}" width="26" height="26" rx="8" fill="${t.text}" style="animation-delay:${(order[k] * 0.45 + 0.1).toFixed(2)}s"/>`;
+      s += `</g>`;
+      s += label(t, 290, 30, 'FEED · CLIENTE 1');
+      [0, 1, 2].forEach((i) => {
+        const y = 42 + i * 46;
+        s += `<g class="item" style="animation-delay:${(1.2 + i * 0.25).toFixed(2)}s"><rect x="290" y="${y}" width="228" height="38" rx="8" fill="${t.faint}" stroke="${t.line}"/><rect x="302" y="${y + 9}" width="20" height="20" rx="5" fill="${i === 0 ? t.text : t.line}"/><rect x="332" y="${y + 11}" width="${110 - i * 18}" height="5" rx="2.5" fill="${t.soft}" opacity=".8"/><rect x="332" y="${y + 22}" width="${150 - i * 12}" height="4" rx="2" fill="${t.line}"/></g>`;
       });
-      s += `<rect x="22" y="182" width="420" height="6" rx="3" fill="${t.faint}"/><rect class="xp" x="22" y="182" width="420" height="6" rx="3" fill="${t.text}"/>`;
-      s += label(t, 518, 189, 'XP · streak', 'end');
       return s;
     },
-    artCss: `.edge{animation:edge 5s ${EASE} infinite backwards}@keyframes edge{0%{stroke-dashoffset:1}14%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-      .node{animation:node 5s ${EASE} infinite backwards}@keyframes node{0%{transform:scale(0);opacity:0}10%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
-      .xp{transform-box:fill-box;transform-origin:left;animation:xp 5s ${EASE} infinite}@keyframes xp{0%{transform:scaleX(.05)}70%,90%{transform:scaleX(.82)}100%{transform:scaleX(.82);opacity:0}}`,
+    artCss: `.res{animation:res 6s ease-out infinite backwards}@keyframes res{0%,8%{opacity:0}12%,90%{opacity:1}100%{opacity:0}}
+      .line{animation:res 6s ease-out infinite backwards}
+      .item{animation:item 6s ${EASE} infinite backwards}@keyframes item{0%{opacity:0;transform:translateY(-14px)}8%,88%{opacity:1;transform:none}100%{opacity:0}}`,
   },
   {
     file: 'glassdeck', title: 'Glass Deck', tag: 'PRIVADO · LAB DE MOTION',
-    desc: 'Stream Deck de vidro na web: perspectiva CSS 3D e versão em Three.js.',
+    desc: 'Painel de atalhos em vidro: uma versão em CSS 3D e outra em Three.js.',
     tech: 'CSS 3D · Three.js · GSAP · transmissão e bloom',
-    alt: 'Glass Deck: grade 3 por 3 de teclas de vidro em perspectiva sendo pressionadas em onda',
+    alt: 'Glass Deck: painel de atalhos com grade 3 por 3 de teclas de vidro em perspectiva sendo pressionadas em onda',
     art: (t) => {
       let s = `<g transform="translate(270 104) rotate(-8) skewX(-18) scale(1 .78) translate(-90 -90)">`;
       for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="360" viewBox="0 0 580 360" fill="none" role="img" aria-labelledby="title">
+<title id="title">Mini-CRM WhatsApp: lista de conversas com mensagens chegando e o bot respondendo</title>
+<style>
+  .sans{font-family:'Inter','Geist','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .mono{font-family:'JetBrains Mono','Geist Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+  .t{fill:#FAFAFA} .m{fill:#8A8A8A} .s{fill:#BDBDBD} .a{fill:#A78BFA}
+  .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+  .fade{animation:fade .8s ease-out backwards}
+  .draw{animation:draw 1.4s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes rise{from{transform:translateY(var(--dy,40px))}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes draw{from{stroke-dashoffset:var(--len,1200)}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes pulse{0%{r:3.5;opacity:.9}70%{r:13;opacity:0}100%{r:13;opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes rise{from{transform:translateY(var(--dy,40px))}}
+    .o{transform-box:fill-box;transform-origin:center}.unread{animation:unread 2.2s ease-in-out infinite}@keyframes unread{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.4}}
+      .msg{animation:msg 5.4s cubic-bezier(.16,1,.3,1) infinite backwards}@keyframes msg{0%{opacity:0;transform:translateY(10px)}8%,88%{opacity:1;transform:none}100%{opacity:0}}
+      .dot{animation:dot 1s ease-in-out infinite}@keyframes dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-3px);opacity:1}}</style>
+
+  <rect x=".5" y=".5" width="579" height="359" rx="16" fill="#0A0A0A" stroke="#262626"/>
+  <rect x="20" y="20" width="540" height="200" rx="10" fill="#111111" stroke="#262626"/>
+  <defs><clipPath id="art"><rect x="20" y="20" width="540" height="200" rx="10"/></clipPath><clipPath id="tt"><rect x="0" y="232" width="580" height="40"/></clipPath></defs>
+  <g clip-path="url(#art)" class="fade" style="animation-delay:0.100s"><g transform="translate(20 20)"><text x="22" y="30" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="start">INBOX · MATRIZ</text><text x="518" y="30" class="mono m" font-size="10.5" letter-spacing=".06em" text-anchor="end">BOT ATIVO</text><rect x="22" y="44" width="170" height="28" rx="6" fill="#1C1C1C" stroke="#262626"/><circle cx="38" cy="58" r="7" fill="#262626"/><rect x="52" y="52" width="60" height="5" rx="2.5" fill="#8A8A8A" opacity=".6"/><rect x="52" y="61" width="90" height="4" rx="2" fill="#262626"/><circle class="o unread" cx="180" cy="58" r="4" fill="#FAFAFA" style="animation-delay:0.0s"/><rect x="22" y="80" width="170" height="28" rx="6" fill="none" stroke="#262626"/><circle cx="38" cy="94" r="7" fill="#262626"/><rect x="52" y="88" width="74" height="5" rx="2.5" fill="#8A8A8A" opacity=".6"/><rect x="52" y="97" width="80" height="4" rx="2" fill="#262626"/><circle class="o unread" cx="180" cy="94" r="4" fill="#FAFAFA" style="animation-delay:0.7s"/><rect x="22" y="116" width="170" height="28" rx="6" fill="none" stroke="#262626"/><circle cx="38" cy="130" r="7" fill="#262626"/><rect x="52" y="124" width="88" height="5" rx="2.5" fill="#8A8A8A" opacity=".6"/><rect x="52" y="133" width="70" height="4" rx="2" fill="#262626"/><rect x="22" y="152" width="170" height="28" rx="6" fill="none" stroke="#262626"/><circle cx="38" cy="166" r="7" fill="#262626"/><rect x="52" y="160" width="102" height="5" rx="2.5" fill="#8A8A8A" opacity=".6"/><rect x="52" y="169" width="60" height="4" rx="2" fill="#262626"/><line x1="212" y1="40" x2="212" y2="190" stroke="#262626"/><g class="msg" style="animation-delay:0.3s"><rect x="232" y="48" width="150" height="28" rx="12" fill="#1C1C1C" stroke="#262626"/><rect x="246" y="60" width="100" height="4" rx="2" fill="#8A8A8A" opacity=".7"/></g><g class="msg" style="animation-delay:1.2s"><rect x="330" y="88" width="168" height="28" rx="12" fill="#FAFAFA" stroke="#FAFAFA"/><rect x="344" y="100" width="118" height="4" rx="2" fill="#0A0A0A" opacity=".7"/></g><g class="msg" style="animation-delay:2.1s"><rect x="232" y="128" width="120" height="28" rx="12" fill="#1C1C1C" stroke="#262626"/><rect x="246" y="140" width="70" height="4" rx="2" fill="#8A8A8A" opacity=".7"/></g><g class="typing"><rect x="232" y="168" width="54" height="22" rx="11" fill="#1C1C1C" stroke="#262626"/><circle class="o dot" cx="248" cy="179" r="2.6" fill="#8A8A8A" style="animation-delay:0.00s"/><circle class="o dot" cx="259" cy="179" r="2.6" fill="#8A8A8A" style="animation-delay:0.15s"/><circle class="o dot" cx="270" cy="179" r="2.6" fill="#8A8A8A" style="animation-delay:0.30s"/></g></g></g>
+  <g clip-path="url(#tt)"><text x="28" y="264" class="sans t rise" font-size="24" font-weight="700" letter-spacing="-.02em" style="--dy:34px;animation-delay:.15s">Mini-CRM WhatsApp</text></g>
+  <text x="552" y="262" class="mono m fade" font-size="11" letter-spacing=".1em" text-anchor="end" style="animation-delay:0.300s">CÓDIGO ABERTO ↗</text>
+  <text x="28" y="294" class="sans m fade" font-size="14.5" style="animation-delay:0.250s">CRM multiatendimento: inbox do WhatsApp isolado por unidade.</text>
+  <line x1="28" y1="312" x2="552" y2="312" stroke="#262626" class="draw" style="--len:524;stroke-dasharray:524;animation-delay:.3s"/>
+  <text x="28" y="337" class="mono s fade" font-size="12" style="animation-delay:0.400s">NestJS · Prisma · PostgreSQL · React 19 · Docker</text>
+  
+</svg>
