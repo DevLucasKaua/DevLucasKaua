@@ -81,6 +81,15 @@ Desenvolvo produtos web de ponta a ponta (banco, API, filas, deploy), mas é no 
   </a>
 </p>
 
+<p align="center">
+  <a href="https://lucaskaua-dev.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/sites-dark.svg">
+      <img alt="Portfólio de sites institucionais e landing pages publicados para clientes. Abre lucaskaua-dev.vercel.app." src="./assets/sites-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
 A maior parte do que construo é privada: são produtos em andamento e trabalho para clientes. Se quiser ver algum desses projetos por dentro, me chame que eu mostro.
 
 Os dois últimos são públicos: dá para abrir o código e conferir. Também é público o [marcha](https://github.com/DevLucasKaua/marcha), um câmbio manual (stick shift) para trocar de modelo no Claude Code.
@@ -106,6 +115,18 @@ Os dois últimos são públicos: dá para abrir o código e conferir. Também é
 </picture>
 
 <sub>Os números contam os commits que eu escrevi nos branches principais de todos os meus repositórios, inclusive os privados. Um GitHub Action atualiza tudo uma vez por dia e só publica totais, nunca nomes de repositórios ou de clientes.</sub>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/h-contact-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/h-contact-light.svg">
+  <img alt="05 Contato" src="./assets/h-contact-dark.svg" width="100%">
+</picture>
+
+Precisa de uma landing page, um site institucional ou de alguém para cuidar do front-end de um produto? Vamos conversar.
+
+**[Portfólio](https://lucaskaua-dev.vercel.app)** · **[Retrato interativo](https://lucaskaua-retrato.vercel.app)** · **[lucaskaua2003@gmail.com](mailto:lucaskaua2003@gmail.com)**
 
 <br><br>
 

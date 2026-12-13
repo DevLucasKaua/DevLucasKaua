@@ -154,6 +154,46 @@ function stack(t) {
   return svg({ w: W, h: H, t, css, title: 'Stack: front-end e motion como foco, com back-end, dados, infra e IA', body });
 }
 
+/* ------------------------------------------------------------ portfolio */
+// Wide banner for the sites/landing pages portfolio: three browser windows,
+// each page scrolling on its own, with the URL as the call to action.
+function sites(t) {
+  const W = 1200, H = 260;
+  const win = (x, y, w, h, i) => {
+    const id = `w${i}`;
+    let blocks = '';
+    // an abstract page: hero, text lines, a row of cards, more text, footer
+    let yy = 0;
+    const add = (hh, inner) => { blocks += `<g transform="translate(0 ${yy})">${inner}</g>`; yy += hh; };
+    for (let rep = 0; rep < 2; rep++) {
+      add(70, `<rect x="14" y="12" width="${w * 0.55}" height="12" rx="3" fill="${t.text}"/><rect x="14" y="30" width="${w * 0.4}" height="12" rx="3" fill="${t.text}"/><rect x="14" y="50" width="54" height="14" rx="7" fill="none" stroke="${t.text}"/>`);
+      add(56, [0, 1, 2].map((k) => `<rect x="${14 + k * ((w - 28) / 3)}" y="6" width="${(w - 28) / 3 - 8}" height="42" rx="5" fill="${t.faint}" stroke="${t.line}"/>`).join(''));
+      add(40, `<rect x="14" y="8" width="${w - 60}" height="5" rx="2.5" fill="${t.line}"/><rect x="14" y="20" width="${w - 90}" height="5" rx="2.5" fill="${t.line}"/>`);
+      add(48, `<rect x="14" y="6" width="${w - 28}" height="34" rx="6" fill="${t.text}" opacity=".08"/>`);
+    }
+    const page = yy / 2;
+    return `<g class="win" style="animation-delay:${(0.15 + i * 0.12).toFixed(2)}s">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${t.bg}" stroke="${t.line}"/>
+      <circle cx="${x + 14}" cy="${y + 13}" r="3" fill="${t.line}"/><circle cx="${x + 25}" cy="${y + 13}" r="3" fill="${t.line}"/><circle cx="${x + 36}" cy="${y + 13}" r="3" fill="${t.line}"/>
+      <rect x="${x + 50}" y="${y + 7}" width="${w - 64}" height="12" rx="6" fill="${t.faint}"/>
+      <clipPath id="${id}"><rect x="${x + 1}" y="${y + 26}" width="${w - 2}" height="${h - 27}"/></clipPath>
+      <g clip-path="url(#${id})"><g transform="translate(${x} ${y + 26})"><g class="scroll" style="--page:${-page}px;animation-duration:${(9 + i * 2.5).toFixed(1)}s;animation-delay:${(-i * 1.7).toFixed(1)}s">${blocks}</g></g></g>
+    </g>`;
+  };
+  let body = frame(W, H, t, 20);
+  body += `<text x="44" y="58" class="mono m fade" font-size="12" letter-spacing=".12em">SITES INSTITUCIONAIS  /  LANDING PAGES</text>`;
+  body += `<defs><clipPath id="st"><rect x="0" y="72" width="640" height="56"/></clipPath></defs>`;
+  body += `<g clip-path="url(#st)"><text x="42" y="114" class="sans t rise" font-size="38" font-weight="800" letter-spacing="-.035em" style="--dy:52px;animation-delay:.1s">Portfólio de sites no ar</text></g>`;
+  body += `<text x="44" y="152" class="sans m fade" font-size="16" ${delay(0.3)}>Landing pages e sites institucionais publicados para clientes reais.</text>`;
+  body += `<g class="fade" ${delay(0.45)}><rect x="44" y="180" width="262" height="40" rx="20" fill="${t.text}"/><text x="175" y="205" text-anchor="middle" class="mono" font-size="13" fill="${t.invText}">lucaskaua-dev.vercel.app ↗</text></g>`;
+  body += win(690, 44, 220, 176, 0) + win(838, 30, 230, 196, 1) + win(990, 52, 170, 168, 2);
+  const css = `@keyframes rise{from{transform:translateY(var(--dy,40px))}}
+    .win{animation:win .9s ${EASE} backwards}@keyframes win{from{opacity:0;transform:translateY(24px)}}
+    .scroll{animation:scroll 10s ${EASE} infinite}
+    @keyframes scroll{0%,12%{transform:translateY(0)}38%,50%{transform:translateY(calc(var(--page) * .45))}76%,88%{transform:translateY(var(--page))}100%{transform:translateY(var(--page))}}`;
+  return svg({ w: W, h: H, t, css, title: 'Portfólio de sites institucionais e landing pages em lucaskaua-dev.vercel.app', body });
+}
+
 /* ------------------------------------------------------------- projects */
 const CW = 580, CH = 360, IX = 20, IY = 20, IW = 540, IH = 200;
 
@@ -333,7 +373,8 @@ const PROJECTS = [
 for (const [mode, t] of Object.entries(THEMES)) {
   if (mode === 'dark') write('hero.svg', hero(t, true)); // the black banner reads well on both GitHub themes
   write(`stack-${mode}.svg`, stack(t));
-  [['about', '01', 'Sobre', '/ about'], ['stack', '02', 'Stack', '/ stack'], ['projects', '03', 'Projetos', '/ selected work'], ['numbers', '04', 'Em números', '/ público + privado']]
+  write(`sites-${mode}.svg`, sites(t));
+  [['about', '01', 'Sobre', '/ about'], ['stack', '02', 'Stack', '/ stack'], ['projects', '03', 'Projetos', '/ selected work'], ['numbers', '04', 'Em números', '/ público + privado'], ['contact', '05', 'Contato', '/ vamos conversar']]
     .forEach(([f, n, ti, tag]) => write(`h-${f}-${mode}.svg`, header(t, n, ti, tag)));
   PROJECTS.forEach((p) => write(`p-${p.file}-${mode}.svg`, card(t, p)));
 }
