@@ -1,9 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="Lucas Kauã: full stack developer, front-end, interfaces e motion" src="./assets/hero-dark.svg" width="100%">
-  </picture>
+  <img alt="Lucas Kauã: full stack developer, front-end, interfaces e motion, com retrato formado por pontos" src="./assets/hero.svg" width="100%">
 </div>
 
 <br>

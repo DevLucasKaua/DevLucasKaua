@@ -1,6 +1,6 @@
 // Hand-drawn, animated SVGs that do not depend on live data:
 // hero, section headers, stack and project cards. Run: node scripts/static.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { THEMES, EASE, MONO, esc, svg, frame, delay } from './lib.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
@@ -8,32 +8,59 @@ mkdirSync(OUT, { recursive: true });
 const write = (name, s) => writeFileSync(new URL(name, OUT), s);
 
 /* ------------------------------------------------------------------ hero */
-function hero(t) {
-  const W = 1200, H = 480;
-  // Panel that plots the house easing curve, cubic-bezier(.16,1,.3,1).
-  const px = 800, py = 318, pw = 300, ph = 140; // origin bottom-left
-  const P = [[0, 0], [0.16, 1], [0.3, 1], [1, 1]];
-  const bez = (s, i) => 3 * (1 - s) ** 2 * s * P[1][i] + 3 * (1 - s) * s ** 2 * P[2][i] + s ** 3 * P[3][i];
-  // For time x, find curve parameter s, then progress y: lets a dot ride the
-  // curve with x moving linearly in time, exactly like a CSS timing function.
-  const yAt = (x) => {
-    let lo = 0, hi = 1;
-    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; bez(m, 0) < x ? (lo = m) : (hi = m); }
-    return bez((lo + hi) / 2, 1);
-  };
-  const N = 36, RUN = 62; // % of the loop spent moving
-  let ride = '';
-  for (let k = 0; k <= N; k++) {
-    const x = k / N, y = yAt(x);
-    ride += `${((x * RUN)).toFixed(2)}%{transform:translate(${(x * pw).toFixed(1)}px,${(-y * ph).toFixed(1)}px)}`;
-  }
-  ride += `100%{transform:translate(${pw}px,${-ph}px)}`;
-  const curve = `M${px} ${py} C${px + 0.16 * pw} ${py - ph} ${px + 0.3 * pw} ${py - ph} ${px + pw} ${py - ph}`;
+// Halftone portrait: every dot's radius follows the photo's tone. The dots fly
+// in from outside, settle in rings from the center, then "breathe" in a slow
+// ripple. Dark theme: light dots on black. Light theme: dark dots on white.
+const PORTRAIT = JSON.parse(readFileSync(new URL('../assets/portrait.json', import.meta.url)));
+const PX = Buffer.from(PORTRAIT.data, 'base64');
+const lumAt = (u, v) => {
+  const n = PORTRAIT.n, x = Math.min(n - 1.001, Math.max(0, u * (n - 1))), y = Math.min(n - 1.001, Math.max(0, v * (n - 1)));
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, g = (i, j) => PX[j * n + i] / 255;
+  return (g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx) * fy;
+};
+const RINGS = 9, SECTORS = 8;
 
+function portrait(t, dark) {
+  const S = 380, x0 = 748, y0 = 26, sp = 5.1, dy = sp * 0.866, rMax = sp * 0.56;
+  let dots = '', count = 0;
+  for (let row = 0, y = y0; y <= y0 + S; row++, y += dy) {
+    for (let x = x0 + (row % 2 ? sp / 2 : 0); x <= x0 + S; x += sp) {
+      const u = (x - x0) / S, v = (y - y0) / S;
+      const du = (u - 0.5) / 0.5, dv = (v - 0.47) / 0.53;
+      const d = Math.hypot(du, dv);
+      const fade = Math.min(1, Math.max(0, (1.04 - d) / 0.26));
+      if (fade <= 0) continue;
+      const lum = lumAt(u, v);
+      const tone = (dark ? lum : 1 - lum) * fade * (0.55 + 0.45 * fade);
+      const r = rMax * Math.sqrt(tone);
+      if (r < 0.5) continue;
+      const k = Math.min(RINGS - 1, Math.floor(d * RINGS));
+      const ang = (Math.atan2(dv, du) + Math.PI * 2) % (Math.PI * 2);
+      const a = Math.floor((ang / (Math.PI * 2)) * SECTORS) % SECTORS;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" class="k${k} a${a}"/>`;
+      count++;
+    }
+  }
+  let css = `.pd circle{transform-box:fill-box;transform-origin:center;animation:form 1.5s ${EASE} backwards,breathe 5.5s ease-in-out infinite}
+    @keyframes form{from{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+    @keyframes breathe{0%,100%{opacity:1}50%{opacity:.5}}`;
+  for (let k = 0; k < RINGS; k++) css += `.k${k}{animation-delay:${(0.25 + k * 0.11).toFixed(2)}s,${(2.4 + k * 0.32).toFixed(2)}s}`;
+  for (let a = 0; a < SECTORS; a++) {
+    const ang = ((a + 0.5) / SECTORS) * Math.PI * 2;
+    css += `.a${a}{--x:${(Math.cos(ang) * 90).toFixed(0)}px;--y:${(Math.sin(ang) * 90).toFixed(0)}px}`;
+  }
+  const body = `<g class="pd" fill="${t.text}">${dots}</g>
+  <text x="1142" y="402" class="mono m fade" font-size="11" letter-spacing=".08em" text-anchor="end" style="animation-delay:2s">retrato · ${(count / 1000).toFixed(1).replace('.', ',')} mil pontos · svg</text>`;
+  return { css, body };
+}
+
+function hero(t, dark) {
+  const W = 1200, H = 480;
   const tagline = 'full stack developer — front-end, interfaces & motion';
   const tagX = 58, tagY = 392, tagW = tagline.length * 10.8; // forced with textLength
-  const stack = 'Next.js  ·  React  ·  TypeScript  ·  Motion  ·  GSAP  ·  Three.js  ·  Tailwind  ·  Astro  ·  Node  ·  NestJS  ·  Fastify  ·  PostgreSQL  ·  Supabase  ·  Prisma  ·  Redis  ·  Docker  ·  Rust  ·  AI SDK  ·  ';
+  const stack = 'Next.js  ·  React  ·  TypeScript  ·  Motion  ·  GSAP  ·  Three.js  ·  Tailwind  ·  Astro  ·  Node  ·  NestJS  ·  Fastify  ·  PostgreSQL  ·  Supabase  ·  Prisma  ·  Redis  ·  Docker  ·  AI SDK  ·  ';
   const mqW = stack.length * 7.8;
+  const pt = portrait(t, dark);
 
   const css = `
     .name{font-size:132px;font-weight:800;letter-spacing:-.055em}
@@ -43,34 +70,29 @@ function hero(t) {
     @keyframes type{from{transform:scaleX(0)}}
     .cursor{animation:caret 2.2s steps(${tagline.length}) 1s backwards,blink 1s step-end 3.2s infinite}
     @keyframes caret{from{transform:translateX(${-tagW}px)}}
-    .ride{animation:ride 3.2s linear 1.2s infinite}
-    @keyframes ride{${ride}}
-    .head{animation:head 3.2s linear 1.2s infinite}
-    @keyframes head{0%{transform:translateX(0)}${RUN}%{transform:translateX(${pw}px)}100%{transform:translateX(${pw}px)}}
-    .prog{animation:prog 3.2s 1.2s infinite}
-    @keyframes prog{0%{transform:translateX(0);animation-timing-function:${EASE}}${RUN}%{transform:translateX(${pw - 28}px)}100%{transform:translateX(${pw - 28}px)}}
     .mq{animation:mq 40s linear infinite}
     @keyframes mq{to{transform:translateX(${-mqW}px)}}
-    .curve{stroke-dasharray:1;animation:draw 1.6s ${EASE} .5s backwards;--len:1}
+    ${pt.css}
   `;
 
   const body = `
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="${t.line}"/></pattern>
-    <radialGradient id="vg" cx="30%" cy="40%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vg" cx="25%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <mask id="vgm"><rect width="${W}" height="${H}" fill="url(#vg)"/></mask>
     <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <mask id="mqm"><rect x="56" y="420" width="1088" height="30" fill="url(#edge)"/></mask>
-    <clipPath id="l1"><rect x="0" y="78" width="760" height="150"/></clipPath>
-    <clipPath id="l2"><rect x="0" y="200" width="760" height="150"/></clipPath>
+    <clipPath id="l1"><rect x="0" y="78" width="740" height="150"/></clipPath>
+    <clipPath id="l2"><rect x="0" y="200" width="740" height="150"/></clipPath>
     <clipPath id="tp"><rect class="type" x="${tagX}" y="370" width="${tagW + 30}" height="32"/></clipPath>
   </defs>
   ${frame(W, H, t, 20)}
   <rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#vgm)"/>
+  ${pt.body}
 
   <g class="mono fade" font-size="13" letter-spacing=".14em">
     <text x="58" y="56" class="m">LUCAS KAUÃ  /  GITHUB</text>
-    <text x="1142" y="56" class="m" text-anchor="end">PERNAMBUCO — BR</text>
+    <text x="58" y="80" class="m" font-size="11">PERNAMBUCO — BR</text>
   </g>
 
   <g class="sans name">
@@ -81,25 +103,10 @@ function hero(t) {
   <g clip-path="url(#tp)"><text x="${tagX}" y="${tagY}" class="mono s" font-size="18" textLength="${tagW}" lengthAdjust="spacing">${esc(tagline)}</text></g>
   <rect class="cursor" x="${tagX + tagW + 4}" y="376" width="10" height="20" fill="${t.text}"/>
 
-  <!-- easing plot -->
-  <g class="fade" ${delay(0.35)}>
-    <rect x="770" y="104" width="360" height="262" rx="12" fill="${t.bg}" stroke="${t.line}"/>
-    <text x="790" y="132" class="mono m" font-size="11" letter-spacing=".08em">cubic-bezier(.16, 1, .3, 1)</text>
-    <path d="M${px} ${py - ph}H${px + pw}M${px} ${py - ph / 2}H${px + pw}" stroke="${t.faint}" stroke-dasharray="3 5"/>
-    <path d="M${px} ${py - ph - 8}V${py}H${px + pw + 8}" stroke="${t.line}"/>
-    <text x="${px + pw}" y="${py + 18}" class="mono m" font-size="10" text-anchor="end">tempo</text>
-    <text x="${px + 6}" y="${py - ph - 14}" class="mono m" font-size="10">progresso</text>
-  </g>
-  <path class="curve" d="${curve}" pathLength="1" stroke="${t.text}" stroke-width="2" stroke-linecap="round"/>
-  <line class="head" x1="${px}" y1="${py - ph - 4}" x2="${px}" y2="${py}" stroke="${t.muted}" stroke-opacity=".5"/>
-  <g transform="translate(${px} ${py})"><g class="ride"><circle r="9" fill="${t.text}" fill-opacity=".12"/><circle r="4.5" fill="${t.text}"/></g></g>
-  <rect x="${px}" y="340" width="${pw}" height="12" rx="6" fill="${t.faint}"/>
-  <g transform="translate(${px} 340)"><rect class="prog" width="28" height="12" rx="6" fill="${t.text}"/></g>
-
   <line class="draw" x1="56" y1="414" x2="1144" y2="414" stroke="${t.line}" style="--len:1088;stroke-dasharray:1088;animation-delay:.6s"/>
   <g mask="url(#mqm)"><g class="mq"><text x="56" y="440" class="mono m" font-size="13" textLength="${mqW}" lengthAdjust="spacing">${esc(stack)}</text><text x="${56 + mqW}" y="440" class="mono m" font-size="13" textLength="${mqW}" lengthAdjust="spacing">${esc(stack)}</text></g></g>
   `;
-  return svg({ w: W, h: H, t, css, title: 'Lucas Kauã — full stack developer, front-end, interfaces e motion', body });
+  return svg({ w: W, h: H, t, css, title: 'Lucas Kauã — full stack developer, front-end, interfaces e motion. Retrato formado por pontos.', body });
 }
 
 /* --------------------------------------------------------------- headers */
@@ -324,7 +331,7 @@ const PROJECTS = [
 ];
 
 for (const [mode, t] of Object.entries(THEMES)) {
-  write(`hero-${mode}.svg`, hero(t));
+  if (mode === 'dark') write('hero.svg', hero(t, true)); // the black banner reads well on both GitHub themes
   write(`stack-${mode}.svg`, stack(t));
   [['about', '01', 'Sobre', '/ about'], ['stack', '02', 'Stack', '/ stack'], ['projects', '03', 'Projetos', '/ selected work'], ['numbers', '04', 'Em números', '/ público + privado']]
     .forEach(([f, n, ti, tag]) => write(`h-${f}-${mode}.svg`, header(t, n, ti, tag)));
