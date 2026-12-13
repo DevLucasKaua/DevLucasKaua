@@ -81,13 +81,12 @@ Minha trajetória inclui experiências em desenvolvimento colaborativo, lideran�
   <p>Os cartões são gerados por um serviço externo e podem ficar temporariamente indisponíveis por limites de API. As linguagens representam a composição dos repositórios analisados, não um ranking de domínio profissional.</p>
 </details>
 
-<!-- Para ativar a animação de contribuições, adicione o workflow opcional em .github/workflows/snake.yml, execute-o e então descomente o bloco abaixo.
+Para ativar a animação de contribuições, adicione o workflow opcional em .github/workflows/snake.yml, execute-o e então descomente o bloco abaixo.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DevLucasKaua/DevLucasKaua/output/snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DevLucasKaua/DevLucasKaua/output/snake-light.svg">
   <img alt="Contribuições no GitHub em forma de animação" src="https://raw.githubusercontent.com/DevLucasKaua/DevLucasKaua/output/snake-dark.svg" width="100%">
 </picture>
--->
 
 ## ✦ Vamos construir algo?
 
