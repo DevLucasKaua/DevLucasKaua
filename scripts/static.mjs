@@ -194,6 +194,23 @@ function sites(t) {
   return svg({ w: W, h: H, t, css, title: 'Portfólio de sites institucionais e landing pages em lucaskaua-dev.vercel.app', body });
 }
 
+/* --------------------------------------------------------------- buttons */
+// Contact buttons: LinkedIn filled (primary), e-mail outlined. The text uses
+// textLength so it fits whatever monospace GitHub's viewer falls back to.
+const ICONS = {
+  linkedin: (t, fg, x, y) => `<g transform="translate(${x} ${y})"><rect width="20" height="20" rx="4.5" fill="${fg}"/><circle cx="6" cy="5.6" r="1.7" fill="${t.text === fg ? t.invText : t.text}"/><rect x="4.4" y="8.4" width="3.2" height="7.6" rx=".6" fill="${t.text === fg ? t.invText : t.text}"/><path d="M9.6 8.4h3v1.2c.5-.9 1.5-1.5 2.7-1.5 2 0 3 1.3 3 3.6V16h-3.2v-4c0-1-.4-1.6-1.3-1.6-.9 0-1.4.6-1.4 1.6v4H9.6z" fill="${t.text === fg ? t.invText : t.text}"/></g>`,
+  mail: (t, fg, x, y) => `<g transform="translate(${x} ${y})" stroke="${fg}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="3" width="20" height="15" rx="3"/><path d="M2.5 5.5l8.5 6.3 8.5-6.3"/></g>`,
+};
+function button(t, { label, icon, w, filled, title }) {
+  const H = 52;
+  const fg = filled ? t.invText : t.text;
+  const tx = 58, tw = w - tx - 26;
+  let body = `<rect x=".75" y=".75" width="${w - 1.5}" height="${H - 1.5}" rx="${H / 2 - 1}" fill="${filled ? t.text : t.bg}" stroke="${filled ? t.text : t.line}" stroke-width="1.5"/>`;
+  body += `<g class="fade">${ICONS[icon](t, fg, 26, 16)}</g>`;
+  body += `<text x="${tx}" y="31.5" class="mono rise" font-size="14" font-weight="${filled ? 600 : 500}" fill="${fg}" textLength="${tw}" lengthAdjust="spacingAndGlyphs" style="--dy:10px;animation-delay:.08s">${esc(label)}</text>`;
+  return svg({ w, h: H, t, title, body });
+}
+
 /* ------------------------------------------------------------- projects */
 const CW = 580, CH = 360, IX = 20, IY = 20, IW = 540, IH = 200;
 
@@ -377,5 +394,7 @@ for (const [mode, t] of Object.entries(THEMES)) {
   [['about', '01', 'Sobre', '/ about'], ['stack', '02', 'Stack', '/ stack'], ['projects', '03', 'Projetos', '/ selected work'], ['numbers', '04', 'Em números', '/ público + privado'], ['contact', '05', 'Contato', '/ vamos conversar']]
     .forEach(([f, n, ti, tag]) => write(`h-${f}-${mode}.svg`, header(t, n, ti, tag)));
   PROJECTS.forEach((p) => write(`p-${p.file}-${mode}.svg`, card(t, p)));
+  write(`btn-linkedin-${mode}.svg`, button(t, { label: 'LinkedIn ↗', icon: 'linkedin', w: 196, filled: true, title: 'LinkedIn de Lucas Kauã' }));
+  write(`btn-email-${mode}.svg`, button(t, { label: 'lucaskaua2003@gmail.com', icon: 'mail', w: 330, filled: false, title: 'E-mail: lucaskaua2003@gmail.com' }));
 }
 console.log('static assets written');
