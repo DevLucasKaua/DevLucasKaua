@@ -5,6 +5,22 @@
   <sub>clique no retrato para mexer nos pontos com o cursor ↗</sub>
 </div>
 
+<p align="center">
+  <a href="https://br.linkedin.com/in/lucas-kau%C3%A3-2a810127b">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg">
+      <img alt="LinkedIn de Lucas Kauã" src="./assets/btn-linkedin-light.svg" height="52">
+    </picture>
+  </a>
+  &nbsp;
+  <a href="mailto:lucaskaua2003@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg">
+      <img alt="E-mail: lucaskaua2003@gmail.com" src="./assets/btn-email-light.svg" height="52">
+    </picture>
+  </a>
+</p>
+
 <br>
 
 <picture>
@@ -126,23 +142,7 @@ Os dois últimos são públicos: dá para abrir o código e conferir. Também é
 
 Precisa de uma landing page, um site institucional ou de alguém para cuidar do front-end de um produto? Vamos conversar.
 
-<p>
-  <a href="https://br.linkedin.com/in/lucas-kau%C3%A3-2a810127b">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg">
-      <img alt="LinkedIn de Lucas Kauã" src="./assets/btn-linkedin-light.svg" height="52">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="mailto:lucaskaua2003@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg">
-      <img alt="E-mail: lucaskaua2003@gmail.com" src="./assets/btn-email-light.svg" height="52">
-    </picture>
-  </a>
-</p>
-
-**[Portfólio](https://lucaskaua-dev.vercel.app)** · **[Retrato interativo](https://lucaskaua-retrato.vercel.app)**
+**[Portfólio](https://lucaskaua-dev.vercel.app)** · **[Retrato interativo](https://lucaskaua-retrato.vercel.app)** · **[LinkedIn](https://br.linkedin.com/in/lucas-kau%C3%A3-2a810127b)** · **[lucaskaua2003@gmail.com](mailto:lucaskaua2003@gmail.com)**
 
 <br><br>
 
