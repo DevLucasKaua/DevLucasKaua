@@ -5,6 +5,8 @@
   <sub>clique no retrato para mexer nos pontos com o cursor ↗</sub>
 </div>
 
+<br>
+
 <p align="center">
   <a href="https://br.linkedin.com/in/lucas-kau%C3%A3-2a810127b">
     <picture>
